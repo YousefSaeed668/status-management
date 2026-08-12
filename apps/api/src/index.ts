@@ -41,15 +41,15 @@ app.get("/health", (_req, res) => {
   res.json({ status: "ok" });
 });
 
-app.get("/status",requireAuth, (_req, res) => {
+app.get("/status", requireAuth, (_req, res) => {
   res.json(statusService.getSnapshot());
 });
 
-app.post("/status/pause",requireAuth, (_req, res) => {
+app.post("/status/pause", requireAuth, (_req, res) => {
   res.json(statusService.pause());
 });
 
-app.post("/status/resume",requireAuth, (_req, res) => {
+app.post("/status/resume", requireAuth, (_req, res) => {
   res.json(statusService.resume());
 });
 
